@@ -1,3 +1,4 @@
+// I poured my heart into writing this code! If it helps you even a little, please consider leaving a star on GitHub—your support truly means the world to me.
 // 05 - AVL Tree (self-balancing BST)
 // Rule: for every node, |height(left) - height(right)| <= 1
 // Balance factor (bf) = height(left) - height(right)

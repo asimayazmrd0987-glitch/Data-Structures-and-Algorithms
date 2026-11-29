@@ -1,3 +1,4 @@
+// I poured my heart into writing this code! If it helps you even a little, please consider leaving a star on GitHub—your support truly means the world to me.
 // 01 - Binary Tree Basics
 // A binary tree: every node has at most 2 children (left and right).
 #include <iostream>

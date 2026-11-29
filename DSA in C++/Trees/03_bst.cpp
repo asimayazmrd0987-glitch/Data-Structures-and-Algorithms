@@ -1,3 +1,4 @@
+// Enjoy reading this code! If you find it useful, please consider giving it a star on GitHub. Your support is greatly appreciated!
 // 03 - Binary Search Tree (BST)
 // Rule: left subtree < node < right subtree. Inorder traversal gives sorted order.
 // Average time: search/insert/delete = O(log n). Worst case (sorted input) = O(n).

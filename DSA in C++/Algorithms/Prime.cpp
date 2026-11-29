@@ -1,3 +1,4 @@
+// Enjoy reading this code! If you find it useful, please consider giving it a star on GitHub. Your support is greatly appreciated!
 #include <algorithm>
 #include <deque>
 #include <functional>
