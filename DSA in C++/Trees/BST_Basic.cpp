@@ -29,7 +29,7 @@ int main() {
     int values[] = {50, 30, 70, 20, 40, 60, 80};
     for (int v : values) root = insert(root, v);
 
-    cout << "Search 40: " << (search(root, 40) ? "Found" : "Not Found") << endl;
+    cout << "Search 50: " << (search(root, 50) ? "Found" : "Not Found") << endl;
     cout << "Search 90: " << (search(root, 90) ? "Found" : "Not Found") << endl;
     return 0;
 }
