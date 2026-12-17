@@ -1,0 +1,816 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>CS-201 | Lab practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#152e42;font:17px/1.55 system-ui}main{max-width:850px;margin:auto;padding:18px}article,header{background:white;padding:clamp(16px,4vw,34px);border-radius:15px;margin:16px 0;box-shadow:0 2px 5px #17324712}header,pre{background:#10283b;color:#ecf7ff}h1,h2{line-height:1.2;margin:.4em 0}small,b,summary,a{color:#05695f;font-weight:700}small{letter-spacing:2px}header small{color:#88e4d3}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:7px}a{font-size:15px;text-decoration:none}a:hover{text-decoration:underline}summary{cursor:pointer;padding:9px 0}pre{overflow:auto;padding:16px;border-radius:9px;font:14px/1.55 Consolas,monospace}aside{background:#e5f6f1;padding:14px;border-radius:8px}details{margin:10px 0;border-bottom:1px solid #dce6eb}footer{display:flex;justify-content:space-between}code{font-weight:bold}@media print{article{break-before:page}pre{white-space:pre-wrap;color:black;background:white}}
+</style><main id="top"><header><small>UET MARDAN &nbsp; / &nbsp; CS-201 &nbsp; / &nbsp; FALL 2026</small><h1>DSA lab practice</h1>17 weeks · 22 C++ programs · 1 mock lab</header>
+<article><h2>How to use this guide</h2><p>Read the idea, try the task on paper, then open the code. Predict the output and check it. Close the solution and rewrite the key function from memory. Change one input and repeat.</p>
+<p>Each file has its own main function. Compile one at a time. With g++ installed in Windows PowerShell, open the extracted folder and try</p><pre>g++ -std=c++17 Week01.cpp -o practice.exe
+.\practice.exe</pre>Examples use fixed inputs. Replace the sample values in main or use cin for keyboard input. The output panels show results from the original examples. The guide works offline.</article><article><h2>Jump to a lesson</h2><nav><a href="#w01">01 &nbsp; Pointers and abstract data types</a><a href="#w02">02 &nbsp; Pointer arithmetic and references</a><a href="#w03">03 &nbsp; Count operations and extra memory</a><a href="#w04a">04a &nbsp; Array insertion and deletion</a><a href="#w04b">04b &nbsp; Singly linked lists</a><a href="#w05">05 &nbsp; Doubly linked and circular lists</a><a href="#w06a">06a &nbsp; Array stack and circular queue</a><a href="#w06b">06b &nbsp; Linked stack and queue</a><a href="#w07">07 &nbsp; Recursion with stacks and queues</a><a href="#w08">08 &nbsp; Bubble, insertion and selection sort</a><a href="#w09">09 &nbsp; Midterm review • postfix evaluation</a><a href="#w10a">10a &nbsp; Merge sort and quicksort</a><a href="#w10b">10b &nbsp; Radix sort and heap sort</a><a href="#w11">11 &nbsp; Trees, BST operations and traversals</a><a href="#w12">12 &nbsp; Balanced trees and AVL insertion</a><a href="#w13">13 &nbsp; Adjacency matrix, DFS and BFS</a><a href="#w14a">14a &nbsp; Adjacency lists and topological order</a><a href="#w14b">14b &nbsp; Shortest paths • Dijkstra</a><a href="#w15a">15a &nbsp; Linear and binary search</a><a href="#w15b">15b &nbsp; Hash tables • probing and chaining</a><a href="#w16">16 &nbsp; Priority queues and binary heaps</a><a href="#w17">17 &nbsp; Memory management and garbage collection</a><a href="#mock">45-minute mock lab</a></nav></article><article id="w01"><small>WEEK 01</small><h2>Pointers and abstract data types</h2><p>A variable stores a value. A pointer stores an address. Read &amp;x as “address of x” and *p as “the object at p”. A function can use that address to change the original variable. An abstract data type describes permitted operations. For example, a stack promises push, pop and peek. Its storage can be an array or nodes.</p><aside><b>Try it first</b><br>Predict x after each change. What happens if you pass nullptr?</aside><details><summary>Read Week01.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void increment(int* p) {
+    if (p != nullptr) (*p)++;
+}
+int main() {
+    int x = 7;
+    int* p = &amp;x;
+    *p = 10;
+    cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+    increment(p);
+    increment(nullptr);
+    cout &lt;&lt; x;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>The pointer first changes 7 to 10. The function adds 1 to the same location. The guard skips a null pointer.</p><pre>10 11</pre></details><footer><a href="#top">↑ Contents</a><a href="#w02">Next →</a></footer></article><article id="w02"><small>WEEK 02</small><h2>Pointer arithmetic and references</h2><p>An array stores neighboring elements. Adding one to an int pointer moves by one integer. A reference is another name for an existing object. Use Node*&amp; head when a function must replace the caller&#x27;s head pointer.</p><aside><b>Try it first</b><br>Which element changes when p moves once? How would you reach the last element from the start?</aside><details><summary>Read Week02.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void doubleValue(int&amp; value) {
+    value *= 2;
+}
+int main() {
+    int a[] = {4, 7, 9};
+    int* p = a;
+    p++;
+    doubleValue(*p);
+    for (int x : a) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>p points to a[1] after p++. From the beginning, *(a+2) reads a[2]. Never dereference a+3 here.</p><pre>4 14 9</pre></details><footer><a href="#top">↑ Contents</a><a href="#w03">Next →</a></footer></article><article id="w03"><small>WEEK 03</small><h2>Count operations and extra memory</h2><p>Count work as input size n grows. Big O is an upper bound, Omega a lower bound and Theta a tight bound. A single scan takes Θ(n). Doubling i takes Θ(log n) steps. Extra space counts additional storage. These counters take constant space.</p><aside><b>Try it first</b><br>For n = 4, count pairs before running. Then change n to 8.</aside><details><summary>Read Week03.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    int n = 4, pairs = 0, steps = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i+1; j &lt; n; j++)
+            pairs++;
+    for (int i = 1; i &lt;= n; i *= 2) steps++;
+    cout &lt;&lt; pairs &lt;&lt; &quot; pairs, &quot; &lt;&lt; steps &lt;&lt; &quot; doubling steps&quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>For 4 items the inner loop runs 3 + 2 + 1 + 0 times. For 8 it runs 28 times. The formula n(n−1)/2 grows quadratically. The doubling loop visits 1, 2, 4, 8 for n = 8.</p><pre>6 pairs, 3 doubling steps</pre></details><footer><a href="#top">↑ Contents</a><a href="#w04a">Next →</a></footer></article><article id="w04a"><small>WEEK 04A</small><h2>Array insertion and deletion</h2><p>Keep capacity and used length separate. To insert at index k, shift from the right end to protect values you still need. To delete, fill the gap from the right neighbor. Both operations take O(n) time in the worst case.</p><aside><b>Try it first</b><br>Insert 15 at index 1, then remove index 2. Why start at i = n?</aside><details><summary>Read Week04a.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+bool insertAt(int a[], int&amp; n, int cap, int k, int x) {
+    if (n == cap || k &lt; 0 || k &gt; n) return false;
+    for (int i = n; i &gt; k; i--) a[i] = a[i-1];
+    a[k] = x;
+    ++n;
+    return true;
+}
+bool eraseAt(int a[], int&amp; n, int k) {
+    if (k &lt; 0 || k &gt;= n) return false;
+    for (int i = k; i &lt; n-1; i++) a[i] = a[i+1];
+    --n;
+    return true;
+}
+int main() {
+    int a[5] = {10,20,30}, n = 3;
+    insertAt(a,n,5,1,15);
+    for (int i=0; i&lt;n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    eraseAt(a,n,2);
+    for (int i=0; i&lt;n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Index n is the first free cell. Copy 30 to index 3 and 20 to index 2. Write 15. Deleting index 2 moves 30 back.</p><pre>10 15 20 30 
+10 15 30</pre></details><footer><a href="#top">↑ Contents</a><a href="#w04b">Next →</a></footer></article><article id="w04b"><small>WEEK 04B</small><h2>Singly linked lists</h2><p>A node holds data and a link to the next node. The head points to the first node. To prepend, link the new node to the old head before moving head. To delete, save the victim, reconnect its neighbors, then free it. Prepend costs O(1). Finding a key costs O(n).</p><aside><b>Try it first</b><br>Delete 20, then try deleting the head and a missing key. Which pointer changes each time?</aside><details><summary>Read Week04b.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Node { int data; Node* next; };
+void pushFront(Node*&amp; head, int x) {
+    Node* fresh = new Node{x,head};
+    head = fresh;
+}
+void erase(Node*&amp; head, int key) {
+    Node* prev = nullptr;
+    Node* cur = head;
+    while (cur &amp;&amp; cur-&gt;data != key) {
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    if (!cur) return;
+    if (prev) prev-&gt;next = cur-&gt;next;
+    else head = cur-&gt;next;
+    delete cur;
+}
+int main() {
+    Node* head = nullptr;
+    for (int x : {30,20,10}) pushFront(head,x);
+    erase(head,20);
+    for (Node* p=head; p; p=p-&gt;next) cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+    while (head) erase(head,head-&gt;data);
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Deleting 20 changes 10&#x27;s next to 30. Deleting 10 changes head. A missing key leaves all links unchanged.</p><pre>10 30</pre></details><footer><a href="#top">↑ Contents</a><a href="#w05">Next →</a></footer></article><article id="w05"><small>WEEK 05</small><h2>Doubly linked and circular lists</h2><p>A doubly linked node can move both ways. Repair both directions after deletion. A circular list connects the tail to the head. With a nonempty ring, do-while visits the head once before testing for a return to it.</p><aside><b>Try it first</b><br>Remove the middle node and print backwards. Then follow the circular list forward. Why would while(p) run forever?</aside><details><summary>Read Week05.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Node { int data; Node *prev, *next; };
+int main() {
+    Node a{10,nullptr,nullptr}, b{20,&amp;a,nullptr}, c{30,&amp;b,nullptr};
+    a.next = &amp;b;
+    b.next = &amp;c;
+    b.prev-&gt;next = b.next;
+    b.next-&gt;prev = b.prev;
+    for (Node* p=&amp;c; p; p=p-&gt;prev) cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    c.next = &amp;a;
+    a.prev = &amp;c;
+    Node* head = &amp;a;
+    Node* p = head;
+    do {
+        cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+        p = p-&gt;next;
+    } while (p != head);
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>The two remaining nodes link directly. In the ring no next pointer is null. The example uses local nodes that live until main ends.</p><pre>30 10 
+10 30</pre></details><footer><a href="#top">↑ Contents</a><a href="#w06a">Next →</a></footer></article><article id="w06a"><small>WEEK 06A</small><h2>Array stack and circular queue</h2><p>A stack removes the latest item. top = −1 means empty. A queue removes the earliest item. Here front points to the next removal and count tells how many slots are occupied. Modulo wraps an index back to zero. Each operation costs O(1).</p><aside><b>Try it first</b><br>Push 10 and 20 into both. Predict both removals. Then fill the queue again and find where 40 goes.</aside><details><summary>Read Week06a.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Stack {
+    int a[3], top = -1;
+    bool push(int x) {
+        if (top == 2) return false;
+        a[++top] = x;
+        return true;
+    }
+    bool pop(int&amp; x) {
+        if (top == -1) return false;
+        x = a[top--];
+        return true;
+    }
+};
+struct Queue {
+    int a[3], front = 0, count = 0;
+    bool enqueue(int x) {
+        if (count == 3) return false;
+        a[(front+count)%3] = x;
+        ++count;
+        return true;
+    }
+    bool dequeue(int&amp; x) {
+        if (!count) return false;
+        x = a[front];
+        front = (front+1)%3;
+        --count;
+        return true;
+    }
+};
+int main() {
+    Stack s;
+    Queue q;
+    int x;
+    for (int v : {10,20}) { s.push(v); q.enqueue(v); }
+    if (s.pop(x)) cout &lt;&lt; &quot;Stack &quot; &lt;&lt; x &lt;&lt; endl;
+    if (q.dequeue(x)) cout &lt;&lt; &quot;Queue &quot; &lt;&lt; x &lt;&lt; endl;
+    q.enqueue(30);
+    q.enqueue(40);
+    while (q.dequeue(x)) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>The stack returns 20. The queue returns 10. After removing 10, front is 1. The new item 40 goes into (1+2)%3 = 0.</p><pre>Stack 20
+Queue 10
+20 30 40</pre></details><footer><a href="#top">↑ Contents</a><a href="#w06b">Next →</a></footer></article><article id="w06b"><small>WEEK 06B</small><h2>Linked stack and queue</h2><p>Use the head for push and pop. A queue appends at rear and removes at front. When the last node leaves, reset both ends. Keeping rear makes enqueue constant time.</p><aside><b>Try it first</b><br>Use the same inputs for both structures. What breaks if rear still points at a deleted node?</aside><details><summary>Read Week06b.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Node { int x; Node* next; };
+void push(Node*&amp; top, int x) {
+    top = new Node{x,top};
+}
+void enqueue(Node*&amp; front, Node*&amp; rear, int x) {
+    Node* p = new Node{x,nullptr};
+    if (rear) rear-&gt;next = p;
+    else front = p;
+    rear = p;
+}
+bool pop(Node*&amp; head, int&amp; x) {
+    if (!head) return false;
+    Node* old = head;
+    x = old-&gt;x;
+    head = old-&gt;next;
+    delete old;
+    return true;
+}
+bool dequeue(Node*&amp; front, Node*&amp; rear, int&amp; x) {
+    if (!pop(front,x)) return false;
+    if (!front) rear = nullptr;
+    return true;
+}
+int main() {
+    Node *top=nullptr, *front=nullptr, *rear=nullptr;
+    int x;
+    for (int v : {10,20,30}) { push(top,v); enqueue(front,rear,v); }
+    while (pop(top,x)) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    while (dequeue(front,rear,x)) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>The next enqueue could write through a dangling pointer. Both structures use the same removal operation because they remove at the head.</p><pre>30 20 10 
+10 20 30</pre></details><footer><a href="#top">↑ Contents</a><a href="#w07">Next →</a></footer></article><article id="w07"><small>WEEK 07</small><h2>Recursion with stacks and queues</h2><p>Each call needs a stopping case and a smaller problem. A suspended call remembers its local x. To reverse a queue, remove the front, reverse the rest, then append x. To print a stack bottom first, pop before recursion and restore after printing.</p><aside><b>Try it first</b><br>Trace 1, 2, 3. Which value waits in the first call of reverseQueue? What happens if you print before recursion in show?</aside><details><summary>Read Week07.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void reverseQueue(queue&lt;int&gt;&amp; q) {
+    if (q.empty()) return;
+    int x = q.front();
+    q.pop();
+    reverseQueue(q);
+    q.push(x);
+}
+void show(stack&lt;int&gt;&amp; s) {
+    if (s.empty()) return;
+    int x = s.top();
+    s.pop();
+    show(s);
+    cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+    s.push(x);
+}
+int main() {
+    stack&lt;int&gt; s;
+    queue&lt;int&gt; q;
+    for (int v : {1,2,3}) { s.push(v); q.push(v); }
+    show(s);
+    cout &lt;&lt; endl;
+    reverseQueue(q);
+    while (!q.empty()) { cout &lt;&lt; q.front() &lt;&lt; &quot; &quot;; q.pop(); }
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>The first call saves 1 and appends it last. Printing before recursion displays stack top first. Each function uses O(n) time and O(n) call space.</p><pre>1 2 3 
+3 2 1</pre></details><footer><a href="#top">↑ Contents</a><a href="#w08">Next →</a></footer></article><article id="w08"><small>WEEK 08</small><h2>Bubble, insertion and selection sort</h2><p>Bubble swaps adjacent values until the largest reaches the right end. Insertion saves a key and slides larger values right. Selection searches for the smallest remaining value and places it at the left. All three use constant extra space and take quadratic time in the worst case.</p><aside><b>Try it first</b><br>For 5, 3, 4, 1 predict the first pass of each sort. Run to see the final results.</aside><details><summary>Read Week08.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void bubble(int a[], int n) {
+    for (int i=0; i&lt;n-1; ++i) {
+        bool changed = false;
+        for (int j=0; j&lt;n-i-1; ++j)
+            if (a[j]&gt;a[j+1]) {
+                swap(a[j],a[j+1]);
+                changed = true;
+            }
+        if (!changed) break;
+    }
+}
+void insertion(int a[], int n) {
+    for (int i=1; i&lt;n; ++i) {
+        int key=a[i], j=i-1;
+        while (j&gt;=0 &amp;&amp; a[j]&gt;key) {
+            a[j+1]=a[j];
+            --j;
+        }
+        a[j+1]=key;
+    }
+}
+void selection(int a[], int n) {
+    for (int i=0; i&lt;n-1; ++i) {
+        int smallest=i;
+        for (int j=i+1; j&lt;n; ++j)
+            if (a[j]&lt;a[smallest]) smallest=j;
+        swap(a[i],a[smallest]);
+    }
+}
+int main() {
+    for (auto sortFn : {bubble,insertion,selection}) {
+        int a[]={5,3,4,1};
+        sortFn(a,4);
+        for (int x:a) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Bubble gives 3 4 1 5. Insertion gives 3 5 4 1. Selection gives 1 3 4 5. Insertion and early-exit bubble take linear time on sorted data.</p><pre>1 3 4 5 
+1 3 4 5 
+1 3 4 5</pre></details><footer><a href="#top">↑ Contents</a><a href="#w09">Next →</a></footer></article><article id="w09"><small>WEEK 09</small><h2>Midterm review • postfix evaluation</h2><p>This is a practice checkpoint. A postfix expression puts each operator after its operands. Push numbers. For subtraction pop the right operand first, then the left. Push the result. This demo accepts single digits, + and −.</p><aside><b>Try it first</b><br>Trace 82-3+ from an empty stack. Then test 28- and 8+.</aside><details><summary>Read Week09.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; s;
+    string expr=&quot;82-3+&quot;;
+    for (char c:expr) {
+        if (c&gt;=&#x27;0&#x27; &amp;&amp; c&lt;=&#x27;9&#x27;) s.push(c-&#x27;0&#x27;);
+        else {
+            if (s.size()&lt;2 || (c!=&#x27;+&#x27; &amp;&amp; c!=&#x27;-&#x27;)) {
+                cout &lt;&lt; &quot;Invalid&quot;;
+                return 0;
+            }
+            int right=s.top(); s.pop();
+            int left=s.top(); s.pop();
+            s.push(c==&#x27;+&#x27; ? left+right : left-right);
+        }
+    }
+    if (s.size()==1) cout &lt;&lt; s.top();
+    else cout &lt;&lt; &quot;Invalid&quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>8 and 2 become 6. Push 3 and add to get 9. Reversing operands gives −6 for 28-. An operator with fewer than two values is invalid.</p><pre>9</pre></details><footer><a href="#top">↑ Contents</a><a href="#w10a">Next →</a></footer></article><article id="w10a"><small>WEEK 10A</small><h2>Merge sort and quicksort</h2><p>Merge sort divides index ranges until each has one item. Merge compares the first unused items of two sorted halves. Quicksort chooses a pivot and partitions before recursion. Here i is the first free position for a smaller value.</p><aside><b>Try it first</b><br>Why does the second mergeSort call on the call stack receive right = 1? Where does the first quicksort pivot finish?</aside><details><summary>Read Week10a.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void mergeSort(int a[], int l, int r) {
+    if (l&gt;=r) return;
+    int m=l+(r-l)/2;
+    mergeSort(a,l,m);
+    mergeSort(a,m+1,r);
+    vector&lt;int&gt; temp;
+    int i=l, j=m+1;
+    while (i&lt;=m &amp;&amp; j&lt;=r) {
+        if (a[i]&lt;=a[j]) temp.push_back(a[i++]);
+        else temp.push_back(a[j++]);
+    }
+    while (i&lt;=m) temp.push_back(a[i++]);
+    while (j&lt;=r) temp.push_back(a[j++]);
+    for (int k=l; k&lt;=r; ++k) a[k]=temp[k-l];
+}
+void quickSort(int a[], int l, int r) {
+    if (l&gt;=r) return;
+    int pivot=a[r], i=l;
+    for (int j=l; j&lt;r; ++j)
+        if (a[j]&lt;pivot) {
+            swap(a[i],a[j]);
+            ++i;
+        }
+    swap(a[i],a[r]);
+    quickSort(a,l,i-1);
+    quickSort(a,i+1,r);
+}
+int main() {
+    for (auto fn : {mergeSort,quickSort}) {
+        int a[]={5,3,4,1};
+        fn(a,0,3);
+        for (int x:a) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>For [0,3], mid = 1. The left call receives [0,1] because mid is the third argument. Merge combines [3,5] with [1,4]. Pivot 1 finishes at index 0. Merge takes Θ(n log n) time and O(n) extra space. Quick averages O(n log n) and can take O(n²) with repeatedly extreme pivots.</p><pre>1 3 4 5 
+1 3 4 5</pre></details><footer><a href="#top">↑ Contents</a><a href="#w10b">Next →</a></footer></article><article id="w10b"><small>WEEK 10B</small><h2>Radix sort and heap sort</h2><p>Radix sorts nonnegative integers by units, tens and so on. Preserve order inside each bucket. Heap sort builds a max heap, moves the largest to the end, shrinks the heap and repairs the root. A heap only requires each parent to dominate its children.</p><aside><b>Try it first</b><br>Trace the units pass on 21, 13, 12, 11. Why must 21 come before 11 on this pass?</aside><details><summary>Read Week10b.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void radix(vector&lt;int&gt;&amp; a) {
+    if (a.empty()) return;
+    int high=*max_element(a.begin(),a.end());
+    for (long long place=1; place&lt;=high; place*=10) {
+        vector&lt;int&gt; buckets[10];
+        for (int x:a) buckets[(x/place)%10].push_back(x);
+        int i=0;
+        for (auto&amp; bucket:buckets)
+            for (int x:bucket) a[i++]=x;
+    }
+}
+void sink(vector&lt;int&gt;&amp; a, int n, int i) {
+    while (2*i+1&lt;n) {
+        int child=2*i+1;
+        if (child+1&lt;n &amp;&amp; a[child+1]&gt;a[child]) ++child;
+        if (a[i]&gt;=a[child]) break;
+        swap(a[i],a[child]);
+        i=child;
+    }
+}
+void heapSort(vector&lt;int&gt;&amp; a) {
+    int n=a.size();
+    for (int i=n/2-1; i&gt;=0; --i) sink(a,n,i);
+    for (int end=n-1; end&gt;0; --end) {
+        swap(a[0],a[end]);
+        sink(a,end,0);
+    }
+}
+int main() {
+    for (auto fn : {radix,heapSort}) {
+        vector&lt;int&gt; a={21,13,12,11};
+        fn(a);
+        for (int x:a) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Both end in 1, so keep their previous order. Units give 21 11 12 13. Tens give 11 12 13 21. Decimal radix takes O(d(n+10)) for d digits. Heap sort takes O(n log n) and this iterative version uses O(1) extra space.</p><pre>11 12 13 21 
+11 12 13 21</pre></details><footer><a href="#top">↑ Contents</a><a href="#w11">Next →</a></footer></article><article id="w11"><small>WEEK 11</small><h2>Trees, BST operations and traversals</h2><p>A general tree can store a vector of child pointers. Binary nodes have at most two children. In a BST smaller keys go left and larger keys right. This example ignores duplicates. Visit the root before both children for preorder, between them for inorder, and after both for postorder. Postorder is useful for freeing nodes.</p><aside><b>Try it first</b><br>Insert 50, 30, 70, 20, 40, 60, 80. Write all traversals, then delete 50. Which value replaces it?</aside><details><summary>Read Week11.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct GeneralNode { int x; vector&lt;GeneralNode*&gt; children; };
+struct Node { int x; Node *left, *right; };
+Node* insert(Node* p,int x) {
+    if (!p) return new Node{x,nullptr,nullptr};
+    if (x&lt;p-&gt;x) p-&gt;left=insert(p-&gt;left,x);
+    if (x&gt;p-&gt;x) p-&gt;right=insert(p-&gt;right,x);
+    return p;
+}
+bool contains(Node* p,int x) {
+    while (p &amp;&amp; p-&gt;x!=x)
+        p = x&lt;p-&gt;x ? p-&gt;left : p-&gt;right;
+    return p!=nullptr;
+}
+void visit(Node* p,int order) {
+    if (!p) return;
+    if (order==1) cout &lt;&lt; p-&gt;x &lt;&lt; &quot; &quot;;
+    visit(p-&gt;left,order);
+    if (order==2) cout &lt;&lt; p-&gt;x &lt;&lt; &quot; &quot;;
+    visit(p-&gt;right,order);
+    if (order==3) cout &lt;&lt; p-&gt;x &lt;&lt; &quot; &quot;;
+}
+Node* erase(Node* p,int x) {
+    if (!p) return nullptr;
+    if (x&lt;p-&gt;x) p-&gt;left=erase(p-&gt;left,x);
+    else if (x&gt;p-&gt;x) p-&gt;right=erase(p-&gt;right,x);
+    else {
+        if (!p-&gt;left || !p-&gt;right) {
+            Node* child=p-&gt;left ? p-&gt;left : p-&gt;right;
+            delete p;
+            return child;
+        }
+        Node* s=p-&gt;right;
+        while (s-&gt;left) s=s-&gt;left;
+        p-&gt;x=s-&gt;x;
+        p-&gt;right=erase(p-&gt;right,s-&gt;x);
+    }
+    return p;
+}
+void clearTree(Node* p) {
+    if (!p) return;
+    clearTree(p-&gt;left);
+    clearTree(p-&gt;right);
+    delete p;
+}
+int main() {
+    Node* root=nullptr;
+    for (int x:{50,30,70,20,40,60,80}) root=insert(root,x);
+    for (int k=1;k&lt;=3;k++) { visit(root,k); cout &lt;&lt; endl; }
+    root=erase(root,50);
+    visit(root,2);
+    cout &lt;&lt; endl &lt;&lt; &quot;Contains 50? &quot; &lt;&lt; contains(root,50);
+    clearTree(root);
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>For a leaf return null. For one child return that child. For two children copy the smallest value in the right subtree, here 60, then erase its old occurrence. Search, insert and delete take O(height). Traversal takes Θ(n).</p><pre>50 30 20 40 70 60 80 
+20 30 40 50 60 70 80 
+20 40 30 60 80 70 50 
+20 30 40 60 70 80 
+Contains 50? 0</pre></details><footer><a href="#top">↑ Contents</a><a href="#w12">Next →</a></footer></article><article id="w12"><small>WEEK 12</small><h2>Balanced trees and AVL insertion</h2><p>A sorted insertion sequence can turn an ordinary BST into a chain. AVL keeps left height minus right height between −1 and 1 at every node. Update heights while recursion returns. A rotation changes the local root and preserves inorder. Height and insertion cost stay O(log n).</p><aside><b>Try it first</b><br>Classify the four sequences in main. Predict the new root each time.</aside><details><summary>Read Week12.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Node { int x,h; Node *l,*r; };
+int height(Node* p) { return p ? p-&gt;h : 0; }
+void update(Node* p) { p-&gt;h=1+max(height(p-&gt;l),height(p-&gt;r)); }
+Node* rotateRight(Node* p) {
+    Node* q=p-&gt;l;
+    p-&gt;l=q-&gt;r;
+    q-&gt;r=p;
+    update(p);
+    update(q);
+    return q;
+}
+Node* rotateLeft(Node* p) {
+    Node* q=p-&gt;r;
+    p-&gt;r=q-&gt;l;
+    q-&gt;l=p;
+    update(p);
+    update(q);
+    return q;
+}
+Node* add(Node* p,int x) {
+    if (!p) return new Node{x,1,nullptr,nullptr};
+    if (x&lt;p-&gt;x) p-&gt;l=add(p-&gt;l,x);
+    else if (x&gt;p-&gt;x) p-&gt;r=add(p-&gt;r,x);
+    else return p;
+    update(p);
+    int b=height(p-&gt;l)-height(p-&gt;r);
+    if (b&gt;1) {
+        if (x&gt;p-&gt;l-&gt;x) p-&gt;l=rotateLeft(p-&gt;l);
+        return rotateRight(p);
+    }
+    if (b &lt; -1) {
+        if (x&lt;p-&gt;r-&gt;x) p-&gt;r=rotateRight(p-&gt;r);
+        return rotateLeft(p);
+    }
+    return p;
+}
+void clearTree(Node* p) {
+    if (!p) return;
+    clearTree(p-&gt;l);
+    clearTree(p-&gt;r);
+    delete p;
+}
+int main() {
+    int cases[][3]={{30,20,10},{10,20,30},{30,10,20},{10,30,20}};
+    for (auto&amp; seq:cases) {
+        Node* root=nullptr;
+        for (int x:seq) root=add(root,x);
+        cout &lt;&lt; root-&gt;l-&gt;x &lt;&lt; &quot; &quot; &lt;&lt; root-&gt;x &lt;&lt; &quot; &quot; &lt;&lt; root-&gt;r-&gt;x &lt;&lt; endl;
+        clearTree(root);
+    }
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>LL rotates right. RR rotates left. LR rotates the left child left, then the root right. RL rotates the right child right, then the root left. All four give root 20.</p><pre>10 20 30
+10 20 30
+10 20 30
+10 20 30</pre></details><footer><a href="#top">↑ Contents</a><a href="#w13">Next →</a></footer></article><article id="w13"><small>WEEK 13</small><h2>Adjacency matrix, DFS and BFS</h2><p>An edge from u to v sets matrix[u][v] to 1. For an undirected edge set the reverse cell too. DFS follows a branch before returning. BFS queues neighbors by distance. Mark each vertex on discovery to prevent duplicates. A full matrix traversal takes O(V²).</p><aside><b>Try it first</b><br>Start at 0 and consider smaller neighbors first. Edges are 0–1, 0–2, 1–3 and 2–4. Which traversal reaches 2 first?</aside><details><summary>Read Week13.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+const int N=5;
+int adj[N][N]={};
+bool seen[N]={};
+void edge(int u,int v) { adj[u][v]=adj[v][u]=1; }
+void dfs(int u) {
+    seen[u]=true;
+    cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+    for (int v=0; v&lt;N; v++)
+        if (adj[u][v] &amp;&amp; !seen[v]) dfs(v);
+}
+void bfs(int start) {
+    queue&lt;int&gt; q;
+    q.push(start);
+    seen[start]=true;
+    while (!q.empty()) {
+        int u=q.front(); q.pop();
+        cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+        for (int v=0; v&lt;N; v++)
+            if (adj[u][v] &amp;&amp; !seen[v]) {
+                seen[v]=true;
+                q.push(v);
+            }
+    }
+}
+int main() {
+    edge(0,1); edge(0,2); edge(1,3); edge(2,4);
+    dfs(0);
+    cout &lt;&lt; endl;
+    fill(seen,seen+N,false);
+    bfs(0);
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>DFS finishes 1&#x27;s branch including 3 before returning to 2. BFS sees 1 and 2 at distance one. For a disconnected graph restart from each unseen vertex to cover every component.</p><pre>0 1 3 2 4 
+0 1 2 3 4</pre></details><footer><a href="#top">↑ Contents</a><a href="#w14a">Next →</a></footer></article><article id="w14a"><small>WEEK 14A</small><h2>Adjacency lists and topological order</h2><p>Store only outgoing neighbors in each list. An edge u to v means u must come before v. Count incoming edges, queue vertices with zero incoming edges, then remove their outgoing edges. Each vertex and edge needs one pass, O(V+E).</p><aside><b>Try it first</b><br>A and B must precede C. C must precede D. Use 0, 1, 2, 3 for A through D. Add D to A as an edge and predict the result.</aside><details><summary>Read Week14a.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;int&gt;&gt; g={{2},{2},{3},{}};
+    int n=g.size();
+    vector&lt;int&gt; in(n,0), order;
+    queue&lt;int&gt; q;
+    for (auto&amp; row:g)
+        for (int v:row) ++in[v];
+    for (int u=0; u&lt;n; u++) if (!in[u]) q.push(u);
+    while (!q.empty()) {
+        int u=q.front(); q.pop();
+        order.push_back(u);
+        for (int v:g[u])
+            if (--in[v]==0) q.push(v);
+    }
+    if ((int)order.size()!=n) cout &lt;&lt; &quot;Cycle&quot;;
+    else for (int u:order) cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Both A B C D and B A C D are valid. Adding 3 to 0 as a directed edge creates a cycle through 0, 2, 3. Processing fewer than V vertices detects the cycle.</p><pre>0 1 2 3</pre></details><footer><a href="#top">↑ Contents</a><a href="#w14b">Next →</a></footer></article><article id="w14b"><small>WEEK 14B</small><h2>Shortest paths • Dijkstra</h2><p>Use BFS for the fewest edges in an unweighted graph. For nonnegative weights, Dijkstra repeatedly settles the closest unfinished vertex. Relaxing an edge means replacing an old distance when going through u costs less. This simple version scans all vertices each round, O(V²+E).</p><aside><b>Try it first</b><br>The direct route from 0 to 1 costs 8. Going through 2 costs 2 + 3. Find the distance to 3 if the final edge from 1 costs 1.</aside><details><summary>Read Week14b.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; g(4);
+    g[0]={{1,8},{2,2}};
+    g[2]={{1,3},{3,9}};
+    g[1]={{3,1}};
+    const int INF=1000000000;
+    vector&lt;int&gt; dist(4,INF);
+    vector&lt;bool&gt; done(4,false);
+    dist[0]=0;
+    for (int step=0; step&lt;4; step++) {
+        int u=-1;
+        for (int i=0; i&lt;4; i++)
+            if (!done[i] &amp;&amp; (u==-1 || dist[i]&lt;dist[u])) u=i;
+        if (u==-1 || dist[u]==INF) break;
+        done[u]=true;
+        for (auto edge:g[u]) {
+            int v=edge.first, cost=edge.second;
+            dist[v]=min(dist[v],dist[u]+cost);
+        }
+    }
+    for (int d:dist) cout &lt;&lt; d &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Distance to 1 improves from 8 to 5. Distance to 3 becomes 6. With negative edges consider Bellman–Ford. INF here is a marker larger than any example path.</p><pre>0 5 2 6</pre></details><footer><a href="#top">↑ Contents</a><a href="#w15a">Next →</a></footer></article><article id="w15a"><small>WEEK 15A</small><h2>Linear and binary search</h2><p>An index gives the position of a value. Linear search checks one item at a time, O(n). Binary search on a sorted array discards half the remaining interval per step, O(log n). Return −1 for a missing key.</p><aside><b>Try it first</b><br>Trace the inclusive interval for key 12, then 9. Why use mid + 1?</aside><details><summary>Read Week15a.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int linear(int a[],int n,int key) {
+    for (int i=0;i&lt;n;i++) if (a[i]==key) return i;
+    return -1;
+}
+int binary(int a[],int n,int key) {
+    int l=0,r=n-1;
+    while (l&lt;=r) {
+        int m=l+(r-l)/2;
+        if (a[m]==key) return m;
+        if (a[m]&lt;key) l=m+1;
+        else r=m-1;
+    }
+    return -1;
+}
+int main() {
+    int a[]={2,5,8,12,19};
+    for (int key:{12,9})
+        cout &lt;&lt; linear(a,5,key) &lt;&lt; &quot; &quot; &lt;&lt; binary(a,5,key) &lt;&lt; endl;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>For 12, mid is 2 with value 8. Move left to 3 and find 12 there. For 9 the next comparison with 12 moves right to 2. Now left exceeds right. Excluding mid guarantees progress.</p><pre>3 3
+-1 -1</pre></details><footer><a href="#top">↑ Contents</a><a href="#w15b">Next →</a></footer></article><article id="w15b"><small>WEEK 15B</small><h2>Hash tables • probing and chaining</h2><p>For nonnegative keys use key % 10. Open addressing stores items inside the array. Linear probing tries the next slot and wraps around. Separate chaining stores all keys for one index in its own bucket. Expected lookup is O(1) with good distribution and controlled load. Worst case is O(n).</p><aside><b>Try it first</b><br>Insert 12, 25, 34, 15, 35. Find 35 and then 45. What changes if you insert 25 twice?</aside><details><summary>Read Week15b.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int table[10];
+bool insertKey(int key) {
+    for (int i=0;i&lt;10;i++) {
+        int pos=(key%10+i)%10;
+        if (table[pos]==-1) {
+            table[pos]=key;
+            return true;
+        }
+    }
+    return false;
+}
+int findKey(int key) {
+    for (int i=0;i&lt;10;i++) {
+        int pos=(key%10+i)%10;
+        if (table[pos]==-1) break;
+        if (table[pos]==key) return pos;
+    }
+    return -1;
+}
+int main() {
+    fill(table,table+10,-1);
+    vector&lt;int&gt; buckets[10];
+    for (int key:{12,25,34,15,35}) {
+        if (!insertKey(key)) cout &lt;&lt; &quot;Full&quot;;
+        buckets[key%10].push_back(key);
+    }
+    for (int x:table) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl &lt;&lt; &quot;Positions &quot; &lt;&lt; findKey(35) &lt;&lt; &quot; &quot; &lt;&lt; findKey(45);
+    cout &lt;&lt; endl &lt;&lt; &quot;Bucket 5 &quot;;
+    for (int x:buckets[5]) cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>35 probes 5, 6, 7. Searching for 45 stops at empty slot 8. This example keeps duplicates. −1 is reserved for empty. If adding deletion use a distinct deleted marker so later keys remain reachable.</p><pre>-1 -1 12 -1 34 25 15 35 -1 -1 
+Positions 7 -1
+Bucket 5 25 15 35</pre></details><footer><a href="#top">↑ Contents</a><a href="#w16">Next →</a></footer></article><article id="w16"><small>WEEK 16</small><h2>Priority queues and binary heaps</h2><p>A priority queue removes the highest priority first. For a max heap use a complete binary tree stored in an array. Parent of i&gt;0 is (i−1)/2. Children are 2i+1 and 2i+2. Insert at the end and rise. Remove the root by replacing it with the last value and sinking. Peek takes O(1). Heap repairs take O(log n).</p><aside><b>Try it first</b><br>Insert priorities 40, 20, 30, 50. Trace the new item&#x27;s index. Then remove all tasks in priority order.</aside><details><summary>Read Week16.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+void add(vector&lt;int&gt;&amp; h,int x) {
+    h.push_back(x);
+    int i=h.size()-1;
+    while (i&gt;0) {
+        int p=(i-1)/2;
+        if (h[p]&gt;=h[i]) break;
+        swap(h[p],h[i]);
+        i=p;
+    }
+}
+bool removeMax(vector&lt;int&gt;&amp; h,int&amp; x) {
+    if (h.empty()) return false;
+    x=h[0];
+    h[0]=h.back();
+    h.pop_back();
+    int i=0,n=h.size();
+    while (2*i+1&lt;n) {
+        int c=2*i+1;
+        if (c+1&lt;n &amp;&amp; h[c+1]&gt;h[c]) ++c;
+        if (h[i]&gt;=h[c]) break;
+        swap(h[i],h[c]);
+        i=c;
+    }
+    return true;
+}
+int main() {
+    vector&lt;int&gt; h;
+    for (int x:{40,20,30,50}) add(h,x);
+    int value;
+    while (removeMax(h,value)) cout &lt;&lt; value &lt;&lt; &quot; &quot;;
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>50 starts at index 3, swaps with 20 at index 1, then 40 at index 0. The heap is [50,40,30,20]. For a scheduler, use a min heap if smaller numbers indicate higher priority.</p><pre>50 40 30 20</pre></details><footer><a href="#top">↑ Contents</a><a href="#w17">Next →</a></footer></article><article id="w17"><small>WEEK 17</small><h2>Memory management and garbage collection</h2><p>Local objects are destroyed when their scope ends. A raw pointer going out of scope does not release a separate allocation. Match new with delete and new[] with delete[]. A tracing garbage collector finds unreachable objects in managed runtimes. Standard C++ does not guarantee tracing collection. A vector or unique_ptr releases its owned storage automatically.</p><aside><b>Try it first</b><br>What goes wrong if you overwrite a sole owning pointer before freeing its allocation? What if you read it after delete?</aside><details><summary>Read Week17.cpp</summary><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+int main() {
+    int* p=new int(42);
+    cout &lt;&lt; *p &lt;&lt; &quot; &quot;;
+    delete p;
+    p=nullptr;
+    int* a=new int[3]{10,20,30};
+    cout &lt;&lt; a[1] &lt;&lt; &quot; &quot;;
+    delete[] a;
+    a=nullptr;
+    vector&lt;int&gt; values={10,20,30};
+    cout &lt;&lt; values[1];
+}
+</pre></details><details><summary>Check your reasoning and output</summary><p>Losing the only address leaks the allocation. Reading freed memory is undefined behavior. Setting a pointer to nullptr does not fix other aliases. The vector releases its own storage at scope exit.</p><pre>42 20 20</pre></details><footer><a href="#top">↑ Contents</a><a href="#mock">Next →</a></footer></article><article id="mock"><small>45 MINUTES • 30 MARKS</small><h2>Mock lab</h2><p>Use a blank C++ file for each problem. Give yourself 5 marks for correct logic, 3 for output and 2 for handling the edge case.</p>
+<h3>1 · Linked lists · 15 min</h3>Build 10 → 20 → 30 by inserting at the front. Delete 10, count remaining nodes and print them. Try deleting 99. Free all nodes.
+<details><summary>Check 1</summary>Insert 30, 20, 10. After deleting the head, print 20 30 and count 2. Deleting 99 leaves both nodes. Use the traversal loop in Week 04b and increment a counter once per node.</details>
+<h3>2 · Sorting and searching · 15 min</h3>Insertion-sort [9, 4, 7, 1, 4]. Print after each pass. Use binary search to locate 7 and 6.
+<details><summary>Check 2</summary><pre>4 9 7 1 4
+4 7 9 1 4
+1 4 7 9 4
+1 4 4 7 9</pre>7 is at index 3. Return −1 for 6. See Weeks 08 and 15a.</details>
+<h3>3 · Hashing · 15 min</h3>Use a table of size 10 and linear probing. Insert 19, 29, 39, 10. Print the table. Find 39 and 49. Stop safely even if the table is full.
+<details><summary>Check 3</summary><pre>29 39 10 -1 -1 -1 -1 -1 -1 19</pre>39 is at index 1. 49 is absent. Probe at most ten slots. See Week 15b.</details><a href="#top">↑ Contents</a></article></main></html>
