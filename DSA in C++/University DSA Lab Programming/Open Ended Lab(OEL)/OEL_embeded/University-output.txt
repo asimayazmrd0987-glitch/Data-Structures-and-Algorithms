@@ -1,0 +1,324 @@
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: No students.
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Student ID: Name: Added Ali
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Student ID: Name: Added Sara
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Student ID: Duplicate student ID.
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Search ID: Found 20 Sara
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Delete ID: Deleted 20
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: 10 Ali
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Patient name: Queued Noor
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Calling Noor
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Page: Current page: Home
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Page: Current page: Lab
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Back to Home
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: New ID: Stored 30
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: New ID: Stored 10
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: New ID: Stored 20
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: Find ID: Found at index 1
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: IDs: 10 20 30
+
+--- University Management ---
+1. Add student
+2. Delete student
+3. Search student
+4. Display students
+5. Add patient
+6. Call patient
+7. Display patients
+8. Visit page
+9. Go back
+10. Display history
+11. Store ID
+12. Lookup ID
+13. Sort IDs
+14. Display IDs
+15. Exit
+Choice: 

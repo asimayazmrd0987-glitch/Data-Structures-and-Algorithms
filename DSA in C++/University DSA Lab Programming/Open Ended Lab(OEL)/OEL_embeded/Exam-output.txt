@@ -1,0 +1,174 @@
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Enter a positive whole number.
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Invalid menu choice.
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: No patients waiting.
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Patient name: Queued Ali Khan
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Patient name: Queued Sara
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: 1. Ali Khan
+2. Sara
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Calling Ali Khan
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: 1. Sara
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: History empty.
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Page: Current page: Home
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: No previous page.
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Page: Current page: Courses
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Page: Current page: DSA
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Current: DSA
+Earlier: Courses
+Earlier: Home
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Back to Courses
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: Current: Courses
+Earlier: Home
+
+--- University Management ---
+1. Add patient
+2. Call patient
+3. Display patients
+4. Visit page
+5. Go back
+6. Display history
+7. Exit
+Choice: 
