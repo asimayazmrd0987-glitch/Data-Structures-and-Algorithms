@@ -1,0 +1,4 @@
+Get-PnpDevice -PresentOnly | Where-Object {
+    $_.FriendlyName -match 'WWAN|LTE|Fibocom|Quectel|Sierra|Mobile Broadband|Cellular|MBIM' -or
+    $_.Status -ne 'OK'
+} | Format-Table Status, Class, FriendlyName -AutoSize
