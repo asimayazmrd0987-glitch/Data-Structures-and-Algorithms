@@ -1,35 +1,5 @@
 # Semester 3 · Data Structures and Algorithms
 
-This study copy uses the two coursework folders from [your GitHub snapshot](https://github.com/asimayazmrd0987-glitch/Data-Structures-and-Algorithms/tree/d0e822930a810885d51f5c2d0e187ab4b4bd27cf). The uploaded RAR exceeded the transfer limit, so local-only changes in the RAR could not be compared. The original repository is unchanged. This package excludes compiled binaries, the web application, books, and editor settings.
-
-## Start on Windows
-
-1. Extract the ZIP. Open the extracted **DSA-Study** folder in VS Code. Open Terminal → New Terminal.
-2. Enter `g++ --version`. If the command is missing, follow [Microsoft’s MinGW setup](https://code.visualstudio.com/docs/cpp/config-mingw) and reopen the terminal. A C++ extension on its own does not install the compiler.
-3. Compile **one exercise at a time**. Nearly every source file has its own main function. Combining them creates duplicate entry points.
-
-```powershell
-g++ -std=c++17 -Wall -Wextra Practice/01_search.cpp -o search.exe
-.\search.exe
-```
-
-The output gives the key followed by the first index found by each search. Counting starts at zero. A missing key returns -1.
-
-```text
-4: 1 1
-7: -1 -1
-13: 4 4
-```
-
-For a file with spaces in its name, quote the whole path.
-
-```powershell
-g++ -std=c++17 "DSA in C++/DSA Basics/Loops/prime-number.cpp" -o prime.exe
-.\prime.exe
-```
-
-Try 1, 2, 9 and 17 in separate runs. On Linux, use the same compile commands, then run `./prime.exe`. Run file-based labs from their own directory so they can find their input files.
-
 ## Learning order
 
 | Start with | What to notice | Time | Practice change |
