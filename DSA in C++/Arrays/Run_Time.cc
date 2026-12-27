@@ -6,8 +6,9 @@ int main() {
     int index;
 
     cout << "Enter an index: ";
-    cin >> index;              // depends on user input — compiler CANNOT know this in advance
-
-    cout << arr[index];        // if index is 10, this compiles fine but crashes/misbehaves at RUNTIME
-    return 0;
+    if (!(cin >> index) || index < 0 || index >= 5) {
+        cout << "Invalid index (choose 0 to 4)\n";
+        return 1;
+    }
+    cout << arr[index] << endl;
 }

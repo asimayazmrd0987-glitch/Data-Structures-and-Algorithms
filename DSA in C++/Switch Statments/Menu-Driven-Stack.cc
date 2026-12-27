@@ -13,7 +13,7 @@ void push() {
     }
     int val;
     cout << "Enter value: ";
-    cin >> val;
+    if (!(cin >> val)) { cout << "Invalid value.\n"; return; }
     stack[++top] = val;
     cout << val << " pushed.\n";
 }
@@ -51,7 +51,7 @@ int main() {
         cout << "\n=== STACK MENU ===\n";
         cout << "1. Push\n2. Pop\n3. Peek\n4. Display\n5. Exit\n";
         cout << "Choice: ";
-        cin >> choice;
+        if (!(cin >> choice)) return 0;
 
         switch (choice) {
             case 1: push();    break;

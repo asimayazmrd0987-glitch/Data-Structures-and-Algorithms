@@ -27,23 +27,25 @@ void display(Node* head) {
     cout<<"NULL";
 }
 
-// Insert at derires position function
-void insertAtdesired(Node*& head, int val) {
-
-    Node* newNode = new Node(val);
-    Node* temp = head;
-
-    for(int i=1; i<3 && temp != nullptr; i++ ) {
-        temp = temp->next;
+// Valid positions run from 1 to length + 1.
+bool insertAtdesired(Node*& head, int val, int position) {
+    if (position < 1) return false;
+    if (position == 1) {
+        Node* node = new Node(val);
+        node->next = head;
+        head = node;
+        return true;
     }
 
-    // if (head == nullptr) {
-    //     head = newNode;
-    //     return;
-    // }
+    Node* previous = head;
+    for (int i = 1; i < position - 1 && previous; i++)
+        previous = previous->next;
+    if (!previous) return false;
 
-    temp->next = newNode;
-    newNode = temp->next;    
+    Node* node = new Node(val);
+    node->next = previous->next; // Keep the rest of the list.
+    previous->next = node;
+    return true;
 }
 
 int main() {
@@ -61,9 +63,14 @@ int main() {
     cout<<endl;
 
     cout<<"After Insertion :";
-    insertAtdesired(first, 99);
+    insertAtdesired(first, 99, 4);
     display(first);
-
+    while (first) {
+        Node* old = first;
+        first = first->next;
+        delete old;
+    }
+    return 0;
 }
 // Before Insertion :100-> 200-> 300-> NULL
 // After Insertion :100-> 200-> 300-> 99-> NULL

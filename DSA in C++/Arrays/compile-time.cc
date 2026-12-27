@@ -9,6 +9,7 @@ int divide(int a, int b)
 int main()
 {
     int x = 10, y = 0;
-    cout << divide(x, y);
+    if (y == 0) cout << "Cannot divide by zero" << endl;
+    else cout << divide(x, y);
     return 0;
 }

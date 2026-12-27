@@ -11,10 +11,6 @@ int main() {
         cout << y; 
     }
 
-    cout << x; 
-    cout << y; 
+    cout << x << endl;
+    // cout << y; // y only exists inside the inner block.
 }
-
-// Scope.cc:14:13: error: 'y' was not declared in this scope
-//    14 |     cout << y;
-//       |             ^

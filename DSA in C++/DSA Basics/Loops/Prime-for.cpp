@@ -5,7 +5,7 @@ int main()
 {
     int j = 5;
     // cout<<"Enter any number :"; cin>>j;
-    bool prime = 1;
+    bool prime = j >= 2;
 
     for(int i = 2; i<j; i++){
 

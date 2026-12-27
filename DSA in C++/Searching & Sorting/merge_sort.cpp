@@ -7,44 +7,14 @@ void mergeHalves(int arr[], int temp[], int left, int mid, int right) {
     int j = mid + 1;
     int k = left;
 
-    int len1 = mid - left + 1;
-    int len2 = right - mid;
-
-    int *first = new int[len1];
-    int *second = new int[len2];
-
-    k = left;
-    for (int i=0; i<mid; i++){ 
-        first[i]=arr[k++]; }
-
-    k = mid+1;
-    for (int i=0; i<right; i++) {
-        second[i]=arr[k++];
+    // Copy one item at a time into a shared buffer, then restore this range.
+    while (i <= mid || j <= right) {
+        if (j > right || (i <= mid && arr[i] <= arr[j]))
+            temp[k++] = arr[i++];
+        else
+            temp[k++] = arr[j++];
     }
-
-    int index1 = 0;
-    int index2 = 0;
-    k = left;
-
-    while (index1<len1 && index2<len2) {
-
-        if (first[index1] < second[index2]) {
-            arr[k++] = first[index1++];
-        }
-        else{
-            arr[k++] = second[index2++];
-        }
-    }
-    while (index1<len1) {
-        arr[k++] = first[index1++];
-    }
-
-    while (index2<len2) {
-        arr[k++] = second[index2++];
-    }
-
     for (int x = left; x <= right; x++) arr[x] = temp[x];
-
 }
 
 void mergeSort(int arr[], int temp[], int left, int right) {
@@ -77,24 +47,3 @@ int main() {
 }
 // Before merging: 38 27 43 3 9 82 10 5 
 // Original ascending Merge Sort: 3 5 9 10 27 38 43 82
-
-
-
-
-
-
-
-
-
-
-
-
-while (true) {
-    if(life != 0) {
-        life = Hard_Work;
-    }
-    else{
-        return life;
-    }
-}
-

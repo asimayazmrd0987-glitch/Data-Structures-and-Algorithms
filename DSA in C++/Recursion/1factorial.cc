@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-int factorial(int n)
+long long factorial(int n)
 {
     if (n < 0) // this statement is Guard clause for invalid input
         return -1;
@@ -17,9 +17,13 @@ int main()
 {
     int n;
     cout << "Enter a number to get factorial :";
-    cin >> n;
+    // Limit input to prevent overflow or excessive recursion.
+    if (!(cin >> n) || n < 0 || n > 20) {
+        cout << "Enter an integer from 0 to 20." << endl;
+        return 1;
+    }
 
-    int answer = factorial(n);
+    long long answer = factorial(n);
     cout << "Factorial of " << n << " is " << answer << endl;
 }
 /*

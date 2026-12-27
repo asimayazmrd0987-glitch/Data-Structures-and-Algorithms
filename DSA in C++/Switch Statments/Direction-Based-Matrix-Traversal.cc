@@ -36,14 +36,14 @@ int main() {
     };
     
     int x = 2, y = 2;  // Start at center
-    int dir, steps;
+    int dir;
     
     cout << "Start at (" << x << "," << y << ")\n";
     printGrid(grid, x, y);
     
     while (true) {
         cout << "\n0=Up 1=Right 2=Down 3=Left 4=Exit\nDirection: ";
-        cin >> dir;
+        if (!(cin >> dir)) break;
         
         switch (dir) {
             case 0: case 1: case 2: case 3:

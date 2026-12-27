@@ -8,6 +8,11 @@ void countingSort(vector<int>& arr) {
     if (arr.empty()) return;
 
     int maxVal = *max_element(arr.begin(), arr.end());
+    // A sparse range would waste memory. Use comparison sorting instead.
+    if (*min_element(arr.begin(), arr.end()) < 0 || maxVal > 1000000) {
+        sort(arr.begin(), arr.end());
+        return;
+    }
     vector<int> count(maxVal + 1, 0);
     vector<int> output(arr.size());
 

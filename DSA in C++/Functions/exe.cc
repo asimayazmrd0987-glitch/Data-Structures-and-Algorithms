@@ -5,6 +5,7 @@ using namespace std;
 void changeValue(int x)
 {
     x = 100;
+    cout << "Local copy: " << x << endl;
 }
 
 void changeReference(int &x)
@@ -23,5 +24,6 @@ int main()
     cout << a << endl;
     return 0;
 }
+// Local copy: 100
 // 10
 // 200

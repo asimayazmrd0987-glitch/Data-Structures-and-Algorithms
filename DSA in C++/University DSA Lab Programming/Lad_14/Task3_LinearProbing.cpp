@@ -22,11 +22,17 @@ int main() {
         int index = key % 10;
 
         // Linear probing
-        while (hashTable[index] != -1) {
+        int probes = 0;
+        while (hashTable[index] != -1 && probes < 10) {
+            probes++;
             index = (index + 1) % 10;
         }
 
         // Insert value
+        if (probes == 10) {
+            cout << "Table full" << endl;
+            break;
+        }
         hashTable[index] = key;
     }
 

@@ -25,6 +25,10 @@ int hashFunction(int key)
 void insert(int key)
 {
 
+    if (key < 0) {
+        cout << "Use nonnegative keys (-1 means empty).\n";
+        return;
+    }
     int index = hashFunction(key);
 
     // Linear probing
@@ -54,6 +58,10 @@ void insert(int key)
 void search(int key)
 {
 
+    if (key < 0) {
+        cout << "Use nonnegative keys (-1 means empty).\n";
+        return;
+    }
     int index = hashFunction(key);
 
     for (int i = 0; i < SIZE; i++)

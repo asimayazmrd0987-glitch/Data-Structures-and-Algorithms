@@ -21,7 +21,7 @@ void enqueue() {
     }
     int val;
     cout << "Enter value: ";
-    cin >> val;
+    if (!(cin >> val)) { cout << "Invalid value.\n"; return; }
     if (front == -1) front = 0;
     rear = (rear + 1) % SIZE;
     queue[rear] = val;
@@ -59,7 +59,7 @@ int main() {
         cout << "\n=== CIRCULAR QUEUE ===\n";
         cout << "1. Enqueue\n2. Dequeue\n3. Display\n4. Exit\n";
         cout << "Choice: ";
-        cin >> choice;
+        if (!(cin >> choice)) return 0;
 
         switch (choice) {
             case 1: enqueue();      break;

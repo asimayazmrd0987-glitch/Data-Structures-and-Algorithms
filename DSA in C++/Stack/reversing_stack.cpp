@@ -10,7 +10,7 @@ int main() {
 
     string str = "Data Structure & Algorithm";
 
-    for(int i=0; i<str.length(); i++) {
+    for(size_t i=0; i<str.length(); i++) {
         char ch = str[i];
         st.push(ch);
     }

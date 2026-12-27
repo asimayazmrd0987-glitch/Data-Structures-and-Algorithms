@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": ".",
-      "program": "build/Debug/outDebug",
+      "cwd": "c:/Users/LeNoVo/Downloads/Music/Semester-3-DSA/DSA-Study",
+      "program": "c:/Users/LeNoVo/Downloads/Music/Semester-3-DSA/DSA-Study/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

@@ -1,3 +1,5 @@
+#include "catalog.h"
+#include <cctype>
 #include <iostream>
 #include <string>
 using namespace std;

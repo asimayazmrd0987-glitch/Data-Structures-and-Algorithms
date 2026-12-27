@@ -1,84 +1,43 @@
-#include<iostream>
+#include <iostream>
+#include <vector>
 using namespace std;
 
-class Stack{
-    public:
-    int *arr;
-    int top;
-    int size;
+// The vector owns the storage. We manage the stack index ourselves.
+class Stack {
+    vector<int> data;
+    size_t count = 0;
+public:
+    explicit Stack(size_t capacity) : data(capacity) {}
 
-    Stack(int size){
-    this->size = size;
-    top = -1;
-    arr = new int[size];
-}
-
-void push(int element){
-    if (size-top>1) {
-        top++;
-        arr[top] = element; }
-    else {
-        cout<<"stack overflow bro! " <<endl;
-    }
-    
-}
-
-void pop(){
-    if(top>=0)
-        top--;
-    else
-        cout<<"Cannot pop lol!";
-    
-}
-
-int peek(){
-    if (top>=0 && top<size)
-        return arr[top];
-    else 
-        cout<<"Stack empty!"<<endl;
-        return -1;
-}
-
-bool porEmpty(){
-    if(top == -1)
+    bool push(int value) {
+        if (count == data.size()) return false;
+        data[count++] = value;
         return true;
-    else
-        return false;
-}
+    }
 
+    bool pop() {
+        if (empty()) return false;
+        count--;
+        return true;
+    }
+
+    bool peek(int& value) const {
+        if (empty()) return false;
+        value = data[count - 1];
+        return true;
+    }
+
+    bool empty() const { return count == 0; }
 };
 
 int main() {
-    Stack s(5);;;
-    s.push(1); 
-    s.push(2);
-    s.push(3);
-    s.push(90);
-    s.push(63);
-    s.push(68);
-
-    s.pop();
-    cout<<s.peek()<<endl;
-
-    s.pop();
-    cout<<s.peek()<<endl;
-
-    s.pop();
-    cout<<s.peek()<<endl;
-
-    s.pop();
-    cout<<s.peek()<<endl;
-
-    s.pop();
-    cout<<s.peek()<<endl;
-
-
+    Stack s(5);
+    for (int value : {1, 2, 3, 90, 63, 68}) {
+        if (!s.push(value)) cout << "Stack full" << endl;
+    }
+    int value;
+    while (s.pop()) {
+        if (s.peek(value)) cout << value << endl;
+        else cout << "Stack empty" << endl;
+    }
 }
-/* stack overflow bro! 
-90
-3
-2
-1
-Stack empty!
--1
-*/

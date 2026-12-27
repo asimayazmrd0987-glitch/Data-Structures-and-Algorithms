@@ -1,3 +1,4 @@
+#include <algorithm>
 
 #include <iostream>
 using namespace std;
@@ -46,7 +47,7 @@ Node* rightRotate(Node* y)
     Node* x = y->left;
     Node* T2 = x->right;
 
-    x->right = y;D
+    x->right = y;
     y->left = T2;
 
     y->height = 1 + max(getHeight(y->left),
@@ -165,6 +166,13 @@ void printTree(Node* root, int space = 0)
     printTree(root->left, space);
 }
 
+void destroy(Node* root) {
+    if (!root) return;
+    destroy(root->left);
+    destroy(root->right);
+    delete root;
+}
+
 int main()
 {
     Node* root = nullptr;
@@ -187,6 +195,7 @@ int main()
 
     cout << "\nPreorder: ";
     preorder(root);
+    destroy(root);
 
     return 0;
 }

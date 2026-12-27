@@ -1,17 +1,20 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int main(){
-    int n;
-    cout<<"Enter a number :"; cin>>n;
+bool isPrime(int n) {
+    if (n < 2) return false;
     int i = 2;
-    while(i<n){
-        if (n%i == 0){
-            cout<<n<<" is not a prime number";
-        }
-        else{
-            cout <<n<<" is a prime number";
-        }
+    // A composite number has a factor no larger than its square root.
+    while (i <= n / i) {
+        if (n % i == 0) return false;
         i++;
     }
+    return true;
+}
+
+int main() {
+    int n;
+    cout << "Enter a number: ";
+    if (!(cin >> n)) return 1;
+    cout << n << (isPrime(n) ? " is prime" : " is not prime") << endl;
 }

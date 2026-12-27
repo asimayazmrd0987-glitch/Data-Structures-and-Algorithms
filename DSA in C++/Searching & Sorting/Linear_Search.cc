@@ -27,4 +27,4 @@ int main() {
     return 0;
 }
 
-// Element found at index: 3
+// Element not found in the array.

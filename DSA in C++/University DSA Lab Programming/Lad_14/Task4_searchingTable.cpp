@@ -21,10 +21,16 @@ int main() {
         int index = key % 10;
 
         // Linear probing
-        while (hashTable[index] != -1) {
+        int probes = 0;
+        while (hashTable[index] != -1 && probes < 10) {
+            probes++;
             index = (index + 1) % 10;
         }
 
+        if (probes == 10) {
+            cout << "Table full" << endl;
+            break;
+        }
         hashTable[index] = key;
     }
 
@@ -40,7 +46,10 @@ int main() {
     int searchKey;
 
     cout << "\nEnter number to search: ";
-    cin >> searchKey;
+    if (!(cin >> searchKey) || searchKey < 0) {
+        cout << "Use a nonnegative number." << endl;
+        return 1;
+    }
 
     // Calculate index
     int index = searchKey % 10;
