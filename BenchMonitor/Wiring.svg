@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="824" viewBox="0 0 1200 824" role="img" aria-labelledby="title desc">
+<title id="title">Uno R4 Minima bench monitor wiring</title>
+<desc id="desc">The Uno 5V connects to both Vin pins. Ground connects to both ground pins. A4 connects to sensor SDA and OLED Data. A5 connects to sensor SCL and OLED Clk. Use only the specified five-volt compatible boards.</desc>
+<style>
+text{font-family:"DejaVu Sans",sans-serif;fill:#18333b}
+.small{font-size:17px}.cap{font-size:16px;font-weight:bold;letter-spacing:2px;fill:#12655e}
+.head{font-size:24px;font-weight:bold;fill:white}.sub{fill:#bfe4df;font-size:17px}
+.pin{font:bold 23px "DejaVu Sans Mono",monospace}
+.line{stroke-width:6;fill:none;stroke-linecap:round}
+.end{stroke:white;stroke-width:3}
+</style>
+<rect width="1200" height="824" fill="#f5f7f5"/>
+<text x="54" y="54" class="cap">BENCH MONITOR   /   USB POWER</text>
+<text x="52" y="109" font-size="41" font-weight="bold">One I²C bus, two breakout boards</text>
+<text x="54" y="150" font-size="20">Each horizontal line is one connection shared by all three boards. Follow pin labels, not pin order.</text>
+<g fill="#ffffff" stroke="#d1dfdf" stroke-width="2">
+<rect x="52" y="188" width="307" height="410" rx="16"/>
+<rect x="447" y="188" width="306" height="410" rx="16"/>
+<rect x="841" y="188" width="307" height="410" rx="16"/>
+</g>
+<g fill="#163e47">
+<path d="M52 282V204Q52 188 68 188H343Q359 188 359 204V282Z"/>
+<path d="M447 282V204Q447 188 463 188H737Q753 188 753 204V282Z"/>
+<path d="M841 282V204Q841 188 857 188H1132Q1148 188 1148 204V282Z"/>
+</g>
+<g text-anchor="middle">
+<text x="205" y="229" class="head">UNO R4 Minima</text><text x="205" y="259" class="sub">Arduino · USB-C</text>
+<text x="600" y="229" class="head">MPU-6050</text><text x="600" y="259" class="sub">Adafruit #3886</text>
+<text x="995" y="229" class="head">SSD1306 OLED</text><text x="995" y="259" class="sub">Adafruit #326 · STEMMA QT</text>
+</g>
+<g class="line">
+<path stroke="#c23734" d="M305 335H533M667 335H895"/>
+<path stroke="#27333d" d="M305 405H533M667 405H895"/>
+<path stroke="#1367bd" d="M305 475H533M667 475H895"/>
+<path stroke="#b47600" d="M305 545H533M667 545H895"/>
+</g>
+<g class="end">
+<g fill="#c23734"><circle cx="305" cy="335" r="9"/><circle cx="533" cy="335" r="9"/><circle cx="667" cy="335" r="9"/><circle cx="895" cy="335" r="9"/></g>
+<g fill="#27333d"><circle cx="305" cy="405" r="9"/><circle cx="533" cy="405" r="9"/><circle cx="667" cy="405" r="9"/><circle cx="895" cy="405" r="9"/></g>
+<g fill="#1367bd"><circle cx="305" cy="475" r="9"/><circle cx="533" cy="475" r="9"/><circle cx="667" cy="475" r="9"/><circle cx="895" cy="475" r="9"/></g>
+<g fill="#b47600"><circle cx="305" cy="545" r="9"/><circle cx="533" cy="545" r="9"/><circle cx="667" cy="545" r="9"/><circle cx="895" cy="545" r="9"/></g>
+</g>
+<g class="pin" text-anchor="middle">
+<text x="184" y="343">5V</text><text x="600" y="343">Vin</text><text x="1007" y="343">Vin</text>
+<text x="184" y="413">GND</text><text x="600" y="413">GND</text><text x="1007" y="413">GND</text>
+<text x="184" y="483">A4 / SDA</text><text x="600" y="483">SDA</text><text x="1007" y="483">Data / SDA</text>
+<text x="184" y="553">A5 / SCL</text><text x="600" y="553">SCL</text><text x="1007" y="553">Clk / SCL</text>
+</g>
+<rect x="52" y="628" width="1096" height="155" rx="14" fill="#e4efeb"/>
+<text x="78" y="665" class="cap">BEFORE YOU PLUG IN USB</text>
+<g font-size="18">
+<text x="78" y="698">Use four separate breadboard rows. Each row joins one Uno pin and one pin from each module.</text>
+<text x="78" y="729">Leave other pins open, including OLED RST and sensor AD0. Keep the OLED in its default I²C mode.</text>
+<text x="78" y="760">Use 5V only with the specified 5V-compatible boards. Never connect 5V to a 3Vo pin or the Uno VIN pin.</text>
+</g>
+</svg>
