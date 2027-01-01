@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poly Math Research · Field lab</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="none" stroke="#b5efd2" stroke-width="2">
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="8"
+              transform="rotate(45 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="8"
+              transform="rotate(-45 20 20)"
+            />
+            <circle cx="20" cy="20" r="3" />
+          </g></svg
+        >Poly Math Research</strong
+      ><span>FIELD LAB &nbsp; / &nbsp; OFFLINE</span>
+    </header>
+    <main>
+      <aside>
+        <div class="label" id="count">Algorithms</div>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search by problem or method"
+          aria-label="Search algorithms"
+        />
+        <select id="filter" aria-label="Discipline">
+          <option value="">All disciplines</option>
+        </select>
+        <nav id="list" aria-label="Experiments"></nav>
+      </aside>
+      <article>
+        <div id="topic" class="label"></div>
+        <h1 id="title"></h1>
+        <p id="question"></p>
+        <div class="grid">
+          <section>
+            <h2>Inputs</h2>
+            <form id="form">
+              <div id="fields"></div>
+              <button class="run">Run experiment →</button>
+              <button type="button" id="reset">Reset</button>
+            </form>
+          </section>
+          <section id="panel">
+            <h2>Result</h2>
+            <div id="error" role="alert"></div>
+            <div id="plot"></div>
+            <pre id="answer" aria-live="polite"></pre>
+            <p id="units"></p>
+          </section>
+        </div>
+        <section id="field" hidden>
+          <h2>From plot to pump</h2>
+          <p>
+            Run the boundary calculation above, then adjust the water and pump
+            settings below.
+          </p>
+          <div class="params">
+            <label
+              >Target depth (mm)<input type="number" step="any" value="12"
+            /></label>
+            <label
+              >Usable rain (mm)<input type="number" step="any" value="5"
+            /></label>
+            <label
+              >Delivery efficiency (0–1)<input
+                type="number"
+                step="any"
+                value="0.8"
+            /></label>
+            <label
+              >Effective lift (m)<input type="number" step="any" value="20"
+            /></label>
+            <label
+              >Pump efficiency (0–1)<input type="number" step="any" value="0.7"
+            /></label>
+          </div>
+          <output id="plan" aria-live="polite"></output>
+          <p>
+            Assumes a uniform target depth across the entire plot. Both
+            efficiencies must be greater than zero.
+          </p>
+        </section>
+        <section class="method">
+          <h2>How it works</h2>
+          <p id="steps"></p>
+          <details>
+            <summary>View JavaScript</summary>
+            <pre id="source"></pre>
+          </details>
+        </section>
+        <section id="water" hidden>
+          <h2>From roof to tank</h2>
+          <p>
+            Use the captured water above as inflow. The tank starts with 50 L.
+            Excess spills before each withdrawal.
+          </p>
+          <label
+            >Tank capacity (L)<input
+              id="capacity"
+              type="number"
+              min="50"
+              value="150"
+          /></label>
+          <label
+            >Demand per event (L)<input
+              id="need"
+              type="number"
+              min="0"
+              value="90"
+          /></label>
+          <div id="ledger"></div>
+        </section>
+        <footer>
+          Illustrative data · Change one input at a time and compare the result.
+        </footer>
+      </article>
+    </main>
+    <script src="src/catalog.js"></script>
+    <script src="src/01.js"></script>
+    <script src="src/02.js"></script>
+    <script src="src/03.js"></script>
+    <script src="src/04.js"></script>
+    <script src="src/05.js"></script>
+    <script src="src/06.js"></script>
+    <script src="src/07.js"></script>
+    <script src="src/08.js"></script>
+    <script src="src/09.js"></script>
+    <script src="src/10.js"></script>
+    <script src="src/11.js"></script>
+    <script src="src/12.js"></script>
+    <script src="lab.js"></script>
+  </body>
+</html>
