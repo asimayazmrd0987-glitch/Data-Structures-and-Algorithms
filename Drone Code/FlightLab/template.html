@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Lab • Two ways to fly</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f1;color:#152f34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:30px 22px}
+header,.row,.controls,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1.5px;line-height:1.1;margin:8px 0 16px}
+h2,.kicker{font: bold 12px/1.4 monospace;letter-spacing:1.3px;text-transform:uppercase;margin:0;color:#41606a}
+.kicker{color:#007466}
+button,select{font:600 14px system-ui;cursor:pointer;border:1px solid #b9ccc7;border-radius:8px;background:white;color:inherit;padding:10px 14px}
+button[aria-pressed=true],#play{background:#143e41;color:white;border-color:#143e41}
+#play{min-width:84px}button:hover{border-color:#008c76}
+section,aside{border-radius:16px;border:1px solid #dbe3df;background:white;padding:20px}
+.grid{display:grid;grid-template-columns:1.24fr 1fr;gap:14px;margin-top:16px}
+svg{display:block;width:100%;font:14px monospace}
+label,small,footer{font-size:14px;color:#436069}
+#phase{font-weight:650;color:#087865}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+dt{font-size:14px;color:#507077}dd{font:600 22px monospace;margin:0}
+aside{background:#e1f0eb;border:none;font-size:15px;min-height:116px}
+aside strong{display:block;margin-bottom:4px;color:#056658}
+.player{margin-top:14px}
+input{accent-color:#007767;min-width:80px;flex:1;cursor:pointer}
+output{font:600 15px monospace}
+#chart{max-height:168px}
+#chapters{gap:7px;margin-top:12px}
+#chapters button{font-size:13px;padding:6px 10px}
+#compare{min-width:0;accent-color:#087865}
+footer{margin:15px 0}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:18px 12px}section{padding:14px}header{gap:5px}#chart{height:112px}dd{font-size:19px}.controls{gap:7px}#play{min-width:63px;padding:9px}select{padding:8px}output{font-size:12px}}
+</style>
+<main>
+<header><div><div class="kicker">Flight Lab &nbsp; / &nbsp; Offline simulation</div><h1>Two ways to fly</h1></div>
+<nav><button id="wing">Fixed wing</button><button id="quad">Quadcopter</button></nav></header>
+<div class="row"><label><input id="compare" type="checkbox"> <span id="option"></span></label><small>Recorded model data · 25 samples per second</small></div>
+<div class="grid">
+<section><div class="row"><h2>Ground track · top view</h2><span id="phase"></span></div>
+<svg id="map" viewBox="0 0 500 315" aria-label="Aircraft position and direction on the ground track"></svg>
+<small id="caption"></small></section>
+<section><h2>Flight instruments</h2><dl id="metrics"></dl><aside id="note"></aside></section>
+</div>
+<section class="player">
+<div class="row"><h2 id="plotLabel"></h2><small id="legend"></small></div>
+<svg id="chart" aria-label="Time series with a movable playhead" preserveAspectRatio="none"></svg>
+<div class="controls"><button id="play">Play</button><input id="slider" type="range" min="0" step="1" aria-label="Playback position"><output id="time"></output>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
+<nav id="chapters" aria-label="Jump to flight phase"></nav>
+</section>
+<footer>The icon shows heading and is enlarged for visibility. All distances are simulated. These examples have no connection to a real aircraft.</footer>
+</main>
+<script>
+const traces=/*TRACE*/null;
+const el=id=>document.getElementById(id);
+let frameId;let quad=false,data,index=0,playing=false,stamp,offset,chartX,mapX,mapY;
+const teal='#00806f',orange='#cd571d',ink='#143e41',grid='#dce7e4';
+function path(d,color,width=2,dash=''){
+ return '<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function label(x,y,value,anchor='start'){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#4e6669">'+value+'</text>';
+}
+function curve(rows,x,y){return rows.map((r,i)=>(i?'L':'M')+x(r,i).toFixed(2)+' '+y(r,i).toFixed(2)).join(' ')}
+function drawMap(){
+ let scale=quad?114:.80;
+ mapX=r=> (quad?75:158)+r.x_m*scale;
+ mapY=r=> (quad?163:267)-r.y_m*scale;
+ let drawing='';
+ const spacing=quad?.5:50;
+ for(let j=-10;j<=10;j++){
+  let n=j*spacing,x=mapX({x_m:n}),y=mapY({y_m:n});
+  if(x>=36&&x<=482)drawing+=path('M'+x+' 18V284',grid,1)+label(x,305,n,'middle');
+  if(y>=17&&y<=284)drawing+=path('M36 '+y+'H482',grid,1)+label(30,y+5,n,'end');
+ }
+ let craft=quad?'<path d="M-12-12L12 12M12-12L-12 12" stroke="'+ink+'" stroke-width="5"/>'+[-12,12].flatMap(x=>[-12,12].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(x>0?orange:ink)+'" stroke="white" stroke-width="2"/>')).join('')+'<path d="M-6-5L10 0L-6 5Z" fill="'+ink+'"/>':'<path d="M24 0L9-4L-4-23H-10L-5-4L-15-3L-20-10H-23L-21 0L-23 10H-20L-15 3L-5 4L-10 23H-4L9 4Z" fill="'+ink+'" stroke="white" stroke-width="1.5"/><circle cx="12" r="3" fill="#ffa35b"/>';
+ el('map').innerHTML=drawing+path(curve(data,mapX,mapY),'#90aaa6',3,'4 6')+'<path id="trail" fill="none" stroke="'+teal+'" stroke-width="3"/><g id="craft">'+craft+'</g>';
+}
+function drawPlot(){
+ const w=Math.max(270,el('chart').clientWidth),h=w<550?112:160;
+ el('chart').setAttribute('viewBox','0 0 '+w+' '+h);
+ el('chart').style.height=h+'px';
+ const lo=quad?-.05:29,hi=quad?.3:37;
+ chartX=(r,i)=>44+(w-56)*i/(data.length-1);
+ const y=v=>14+(h-31)*(hi-v)/(hi-lo);
+ let html='';
+ for(let v of (quad?[0,.1,.2,.3]:[30,32,34,36])){
+  html+=path('M44 '+y(v)+'H'+(w-12),grid,1)+label(36,y(v)+5,v,'end');
+ }
+ const key=quad?'y_m':'z_m';
+ const other=traces[(quad?2:0)+(el('compare').checked?0:1)];
+ html+=path(curve(other,chartX,r=>y(r[key])),orange,2,'6 5')+path(curve(data,chartX,r=>y(r[key])),teal,2.5);
+ el('chart').innerHTML=html+'<line id="needle" y1="5" y2="'+(h-6)+'" stroke="'+ink+'" stroke-width="1.5"/>';
+}
+function explain(r){
+ if(quad){
+  if(r.time_s>=6 && r.time_s<9.5)return r.gust_y_N?['Side force applied','The push moves the craft toward +y. Unequal rotor thrust starts a roll, tilting the total thrust back toward −y.']:el('compare').checked?['Calm air','The small position changes come from simulated sensor noise. The dashed curve shows the same flight with a gust.']:['Recovery','The push ended at 6.70 s. Momentum carries the aircraft sideways for a little longer before it returns to the centerline.'];
+  if(r.phase==="Turn")return ['Changing yaw','Opposite corners work in pairs. The difference in reaction torque turns the nose while total thrust stays close to the aircraft’s weight.'];
+  if(r.phase==='Return')return ['Returning sideways','The nose stays near 90°. Roll now produces most of the acceleration along the world x axis.'];
+  if(r.phase==='Land'||r.phase==='Disarmed')return ['Touchdown','The target descent slows near the floor. An ideal contact switch cuts the motor commands. Residual thrust decays over several frames.'];
+  if(r.phase==='Outbound')return ['Tilting to travel','Pitch tips the rotor thrust forward. Near the end of the leg, the craft pitches back to slow down.'];
+  return ['Four rotors, one force','To climb, the aircraft first needs more upward thrust than its weight. A level hover needs about 2.94 N from each rotor. Orange marks the front pair.'];
+ }
+ if(r.phase==='Bank'||r.phase==='Level')return ['What keeps the plane up?',el('compare').checked?'Without extra lift commanded for bank, the plane loses about 43 cm before height feedback can contain the drop.':'At 20° of bank, only 94% of lift points up. Compensating for the tilt limits the altitude loss to about 4 cm. Try switching compensation off.'];
+ if(r.phase==='Climb'||r.phase==='Descend')return ['Trading height and speed','The controller adjusts lift to bend the flight path and thrust to hold airspeed as the aircraft changes height.'];
+ return ['Steady flight','The aircraft starts and ends in the air. Lift balances weight and thrust balances drag. Jump to the bank to see how the wings redirect lift.'];
+}
+function render(){
+ const r=data[index],f=(v,n=2)=>v.toFixed(n);
+ el('phase').textContent=r.phase;
+ el('slider').value=index;
+ el('time').textContent=f(r.time_s)+' / '+data.at(-1).time_s+' s';
+ el('trail').setAttribute('d',curve(data.slice(0,index+1),mapX,mapY));
+ el('craft').setAttribute('transform','translate('+mapX(r)+' '+mapY(r)+') rotate('+(-(quad?r.yaw_deg:r.heading_deg))+')');
+ for(const k of ['x1','x2'])el('needle').setAttribute(k,chartX(r,index));
+ let metrics=[['Altitude',f(r.z_m)+' m'],['Heading',f(quad?r.yaw_deg:r.heading_deg,1)+'°']];
+ metrics.push(...(quad?[['Roll',f(r.roll_deg,1)+'°'],['Pitch',f(r.pitch_deg,1)+'°'],['Front L / R · N',f(r.motor_FL_N)+' / '+f(r.motor_FR_N)],['Rear L / R · N',f(r.motor_RL_N)+' / '+f(r.motor_RR_N)]]:[['Airspeed',f(r.speed_m_s)+' m/s'],['Bank',f(r.bank_deg,1)+'°'],['Lift',f(r.lift_N)+' N'],['Thrust',f(r.thrust_N)+' N']]));
+ el('metrics').innerHTML=metrics.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
+ const [a,b]=explain(r);el('note').innerHTML='<strong>'+a+'</strong>'+b;
+}
+function pause(){cancelAnimationFrame(frameId);playing=false;el('play').textContent='Play'}
+function seek(i){pause();index=i;render()}
+function select(isQuad,reset=true){
+ pause();quad=isQuad;
+ if(reset){el('compare').checked=false;index=quad?165:400}
+ data=traces[(quad?2:0)+Number(el('compare').checked)];
+ el('wing').setAttribute('aria-pressed',!quad);el('quad').setAttribute('aria-pressed',quad);
+ el('slider').max=data.length-1;
+ el('option').textContent=quad?'Remove the sideways gust':'Turn off bank compensation';
+ el('caption').textContent='x →  /  y ↑  ·  Grid spacing '+(quad?'0.5 m':'50 m')+'  ·  Dashes show the remaining path';
+ el('plotLabel').textContent=quad?'Sideways position (m)':'Altitude (m)';
+ el('legend').textContent='Solid green = selected run · Dashed orange = alternate run';
+ const marks=quad?[[0,'Start'],[2,'Climb'],[6,'Gust test'],[10,'Outbound'],[15,'Turn'],[19,'Return'],[25,'Land'],[29.2,'Stop']]:[[0,'Start'],[3,'Climb'],[12,'Bank'],[19,'Level'],[23,'Descend'],[32,'Cruise']];
+ el('chapters').replaceChildren();
+ for(let [t,name] of marks){let b=document.createElement('button');b.textContent=name+' · '+t+'s';b.onclick=()=>seek(Math.round(t*25));el('chapters').append(b)}
+ drawMap();drawPlot();render();
+}
+function resetClock(){stamp=performance.now();offset=index}
+function animate(now){
+ if(!playing)return;
+ index=Math.min(data.length-1,offset+Math.floor(Math.max(0,now-stamp)*.025*Number(el('speed').value)));
+ render();if(index===data.length-1)pause();else frameId=requestAnimationFrame(animate);
+}
+el('play').onclick=()=>{if(playing)return pause();if(index===data.length-1)index=0;playing=true;el('play').textContent='Pause';resetClock();frameId=requestAnimationFrame(animate)};
+el('speed').onchange=resetClock;
+el('slider').oninput=e=>seek(Number(e.target.value));
+el('compare').onchange=()=>select(quad,false);
+el('wing').onclick=()=>select(false);el('quad').onclick=()=>select(true);
+window.onresize=()=>{drawPlot();render()};
+select(false);
+</script>
+</html>
